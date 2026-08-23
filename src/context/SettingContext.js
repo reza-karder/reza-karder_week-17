@@ -16,6 +16,19 @@ const saveSetting = (setting) => {
 	localStorage.setItem("setting", JSON.stringify(setting));
 };
 
+const applySetting = (setting) => {
+	const { themeColor, theme } = setting;
+	const root = document.documentElement;
+
+	// set the theme
+	root.dataset.theme = theme;
+
+	// set the theme colors
+	for (const intensity in themeColor) {
+		root.style.setProperty(`--color-primary-${intensity}`, themeColor[intensity]);
+	}
+};
+
 const SettingContext = createContext();
 
 function SettingProvider({ children }) {
@@ -23,6 +36,7 @@ function SettingProvider({ children }) {
 
 	useEffect(() => {
 		saveSetting(setting);
+    applySetting()
 	}, [setting]);
 
 	return (
