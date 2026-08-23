@@ -1,0 +1,21 @@
+.color_buttons_container {
+	display: flex;
+	column-gap: 10px;
+	align-items: center;
+}
+
+.color_button {
+	width: 30px;
+	height: 30px;
+	border: 2px solid transparent;
+	border-radius: 50%;
+	background-color: attr(data-color type(<color>));
+}
+
+.color_button.selected {
+	border-color: #fff;
+}
+
+[data-theme="light"] .color_button.selected {
+	border-color: #000;
+}

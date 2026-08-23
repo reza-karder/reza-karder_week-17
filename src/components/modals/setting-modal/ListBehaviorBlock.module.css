@@ -1,0 +1,17 @@
+.list_option_container {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.list_options__title {
+	color: var(--color-typography-primary);
+	font-weight: 500;
+	font-size: 14px;
+}
+
+.list_option__desc {
+	margin-block-start: 2px;
+	color: var(--color-typography-muted);
+	font-size: 12px;
+}

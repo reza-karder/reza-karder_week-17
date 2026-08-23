@@ -1,15 +1,4 @@
 {
-  "contacts": [
-    {
-      "name": "reza",
-      "lastName": "karder",
-      "id": "FFZVor2Bdqs"
-    },
-    {
-      "name": "reza",
-      "lastName": "karder",
-      "id": "O322-kq5bHU"
-    }
-  ],
+  "contacts": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

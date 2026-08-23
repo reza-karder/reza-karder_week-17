@@ -1,0 +1,134 @@
+.setting_block + .setting_block {
+  margin-block-start: 32px;
+}
+
+.block__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-typography-secondary);
+  margin-block-end: 10px;
+}
+
+/* ------ appearance --------------------- */
+.theme_buttons_container {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.theme_button {
+  height: 64px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  row-gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--color-bg-1);
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-typography-secondary);
+  transform: all .1s ease-in;
+}
+
+[data-theme="light"] .theme_button.active {
+  background-color: var(--color-primary-100);
+  color: var(--color-primary-400);
+  border-color: var(--color-primary-400);
+}
+
+.theme_button.active {
+  background-color: var(--color-primary-600);
+  color: var(--color-primary-400);
+  border-color: var(--color-primary-400);
+}
+
+.theme_button i {
+  font-weight: 400;
+  font-size: 16px;
+}
+
+/* ------ colors --------------------- */
+.color_buttons_container {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.color_button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background-color: attr(data-color type(<color>));
+}
+
+.color_button.selected {
+  border-color: #fff;
+}
+
+[data-theme="light"] .color_button.selected  {
+  border-color: #000;
+}
+
+/* ------ list behavior --------------------- */
+.list_option_container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.list_options__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-typography-primary);
+}
+
+.list_option__desc {
+  font-size: 12px;
+  color: var(--color-typography-muted);
+  margin-block-start: 2px;
+}
+
+/* ------ toggle btn --------------------- */
+.switch_btn {
+  position: relative;
+  width: 40px;
+  height: 23px;
+  border-radius: 100px;
+  border: 1px solid var(--color-border);
+  background-color: #20242D;
+  transition: all .1s ease-out;
+}
+
+.switch_btn::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: all .1s ease-out;
+  box-shadow: 0 1px 3px #0000004d;
+}
+
+[data-theme="light"] .switch_btn  {
+  background-color: #ECEDF1;
+}
+
+[data-theme="light"] .switch_btn  {
+  background-color: #ECEDF1;
+}
+
+.switch_btn.active {
+  background-color: var(--color-primary-400);
+}
+
+.switch_btn.active::after {
+  left: calc(100% - 20px);
+}

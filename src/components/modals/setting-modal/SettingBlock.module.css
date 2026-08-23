@@ -1,0 +1,10 @@
+.setting_block + .setting_block {
+	margin-block-start: 32px;
+}
+
+.block__title {
+	margin-block-end: 10px;
+	color: var(--color-typography-secondary);
+	font-weight: 600;
+	font-size: 13px;
+}
