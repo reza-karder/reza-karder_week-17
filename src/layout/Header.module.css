@@ -1,0 +1,131 @@
+.header {
+  display: flex;
+  column-gap: 80px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  padding-inline: 22px;
+  background-color: var(--color-bg-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* --------- left side of header ---------------------------- */
+
+.header__left {
+  display: flex;
+  flex-grow: 1;
+  column-gap: 22px;
+  align-items: center;
+}
+
+.header__title {
+  font-size: 18px;
+  font-weight: 700;
+  text-wrap: nowrap;
+}
+
+.search_input {
+  width: 100%;
+  max-width: 380px;
+}
+
+
+/* ------------- right side of header --------------------- */
+.header__right {
+  display: flex;
+  column-gap: 8px;
+  align-items: center;
+}
+
+.favorite_btn {
+  display: flex;
+  column-gap: 8px;
+  align-items: center;
+  transition: all .05s ease-in;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding-block: 7px;
+  padding-inline: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-typography-secondary);
+}
+
+.favorite_btn.active {
+  border-color: #e8b93a;
+  color: #b6912d;
+}
+
+.favorite_btn:not(.active):hover {
+  border-color: var(--color-typography-muted);
+}
+
+.favorite_btn i {
+  font-size: 12px;
+}
+
+.icon_btn {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+  color: var(--color-typography-secondary);
+}
+
+.icon_btn:hover {
+  border-color: var(--color-typography-muted);
+  color: var(--color-typography-primary);
+}
+
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    row-gap: 10px;
+    align-items: start;
+  }
+
+  .header__left {
+    width: 100%;
+  }
+
+  .header__title {
+    font-size: 16px;
+  }
+
+  .search_input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .header__right {
+    align-self: end;
+  }
+  
+  .favorite_btn {
+    font-size: 12px;
+  }
+
+  .icon_btn {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .favorite_btn {
+    font-size: 11px;
+  }
+
+  .icon_btn {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .icon_btn:nth-of-type(2) {
+    display: none;
+  }
+}
