@@ -1,0 +1,92 @@
+@import "./fonts.css";
+
+:root {
+  /* bg colors */
+  --color-bg-1: #0D0F14;
+  --color-bg-2: #181B22;
+
+  /* primary color */
+  --color-primary-600: #17183C;
+  --color-primary-400: #5b5fef; /* default */
+  --color-primary-300: #6166FF;
+  --color-primary-100: #EBECFD;
+
+  /* typography colors */
+  --color-typography-primary: #ECEDF2;
+  --color-typography-secondary: #9BA1AD;
+  --color-typography-muted: #6B7180;
+  
+
+  /* red color for error */
+  --color-error-700: #3A2323;
+  --color-error-500: #D6483F;
+  --color-error-400: #E5645A;
+  --color-error-300: #F76C61;
+  --color-error-100: #FBEAE8;
+
+  --color-border: #2B2F3A;
+}
+
+[data-theme = "light"]:root {
+   /* bg colors */
+  --color-bg-1: #F4F5F7;
+  --color-bg-2: #FFFFFF;
+
+  /* typography colors */
+  --color-typography-primary: #14171F;
+  --color-typography-secondary: #666C79;
+  --color-typography-muted: #9298A3;
+
+  --color-border: #E3E5EA;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  box-sizing: border-box;
+	padding: 0;
+}
+
+html {
+  font-family: "Inter", monospace;
+  color: var(--color-typography-primary);
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  min-height: 100vh;
+  background-color: var(--color-bg-1);
+}
+
+main {
+  display: flex;
+  align-items: stretch;
+  height: calc(100vh - 65px);
+}
+
+/* -------- css reset ------------------------------- */
+li {
+  list-style-type: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
