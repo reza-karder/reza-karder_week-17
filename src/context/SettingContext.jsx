@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { THEME_COLORS } from "../constants/theme";
 
 const INITIAL_SETTINGS = {
@@ -31,12 +31,16 @@ const applySetting = (setting) => {
 
 const SettingContext = createContext();
 
+export function useSetting() {
+  return useContext(SettingContext)
+}
+
 function SettingProvider({ children }) {
 	const [setting, setSetting] = useState(getSetting);
 
 	useEffect(() => {
 		saveSetting(setting);
-    applySetting()
+    applySetting(setting)
 	}, [setting]);
 
 	return (
