@@ -1,4 +1,4 @@
-import { mixClassNames } from "../../utils/helpers";
+import clsx from "clsx";
 import styles from "./Button.module.css";
 
 function Button({
@@ -12,7 +12,7 @@ function Button({
 	return (
 		<button
 			{...others}
-			className={mixClassNames([styles.button, styles[variant], styles[color], className])}
+			className={clsx(styles.button, styles[variant], styles[color], className)}
 		>
 			{icon}
 			{children}
