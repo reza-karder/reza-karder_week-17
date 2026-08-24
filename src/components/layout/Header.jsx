@@ -5,10 +5,20 @@ import clsx from "clsx";
 import SettingsModal from "../modals/setting-modal/SettingsModal";
 import { useState } from "react";
 import ContactFormModal from "../modals/ContactFormModal";
+import { useFilters } from "../../context/FiltersContext";
 
 function Header() {
 	const [isSettingModalOpen, setIsSettingModalOpen] = useState(false);
 	const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+	const { filters, setFilters } = useFilters();
+
+	const handleChange = (event) => {
+		setFilters((prevValues) => ({ ...prevValues, search: event.target.value }));
+	};
+
+	const toggleFavorite = () => {
+		setFilters((prevValues) => ({ ...prevValues, showFavorites: !prevValues.showFavorites }));
+	};
 
 	return (
 		<header className={styles.header}>
@@ -20,11 +30,16 @@ function Header() {
 					type="search"
 					name="search"
 					placeholder="Search name, phone, email..."
+					value={filters.search}
+					onChange={handleChange}
 				/>
 			</div>
 
 			<div className={styles.header__right}>
-				<button className={clsx(styles.favorite_btn)}>
+				<button
+					className={clsx(styles.favorite_btn, filters.showFavorites && styles.active)}
+					onClick={toggleFavorite}
+				>
 					<i className="fa-regular fa-star"></i>
 					Favorites
 				</button>
