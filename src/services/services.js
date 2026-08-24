@@ -14,4 +14,23 @@ const updateSingleContact = (contactId, contact) =>
 		body: JSON.stringify(contact),
 	});
 
-export { getAllContacts, createSingleContact, updateSingleContact };
+const deleteSingleContact = (contactId) =>
+	fetch(`${API_URL}/contacts/${contactId}`, {
+		method: "DELETE",
+		headers: {
+			"Content-Type": "application/json",
+		},
+	});
+
+const deleteMultipleContacts = (contactsId) => {
+	const promises = contactsId.map((contactId) => deleteSingleContact(contactId));
+	return Promise.all(promises);
+};
+
+export {
+	getAllContacts,
+	createSingleContact,
+	updateSingleContact,
+	deleteMultipleContacts,
+	deleteSingleContact,
+};

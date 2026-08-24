@@ -1,0 +1,11 @@
+.selecting_btns {
+	display: flex;
+	column-gap: 10px;
+	align-items: center;
+	margin-block: 10px;
+	padding-inline: 14px;
+}
+
+.select_all_btn {
+	width: 100%;
+}

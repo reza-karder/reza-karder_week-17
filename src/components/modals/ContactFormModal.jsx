@@ -34,7 +34,7 @@ function ContactFormModal({
 	};
 
 	const addContact = (contact) => {
-		createSingleContact(contact)
+		createSingleContact({...contact, date: Date.now()})
 			.then((res) => res.json())
 			.then((json) => {
 				dispatch({ type: "ADD_CONTACT", payload: json });

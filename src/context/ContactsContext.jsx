@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useReducer } from "react";
 import { getAllContacts } from "../services/services";
 import { useSetting } from "./SettingContext";
-import { toast } from "react-toastify"
+import { toast } from "react-toastify";
 
 const INTIAL_STATE = {
 	activeContactId: "",
@@ -11,7 +11,7 @@ const INTIAL_STATE = {
 const ContactsContext = createContext();
 
 export function useContacts() {
-  return useContext(ContactsContext)
+	return useContext(ContactsContext);
 }
 
 function reducer(state, action) {
@@ -44,6 +44,18 @@ function reducer(state, action) {
 				activeContactId: action.payload,
 			};
 
+		case "DELETE_MULTI_CONTACTS":
+			return {
+				...state,
+				contacts: state.contacts.filter((contact) => !action.payload.includes(contact.id)),
+			};
+
+		case "DELETE_SINGLE_CONTACT":
+			return {
+				...state,
+				contacts: state.contacts.filter((contact) => action.payload !== contact.id),
+			};
+
 		default:
 			return state;
 	}
@@ -51,18 +63,18 @@ function reducer(state, action) {
 
 function ContactsProvider({ children }) {
 	const [state, dispatch] = useReducer(reducer, INTIAL_STATE);
-  const settings = useSetting()
+	const settings = useSetting();
 
-  useEffect(() => {
-    getAllContacts()
-      .then(res => res.json())
-      .then(json => dispatch({ type: "SET_CONTACTS", payload: json }))
-      .catch(() => toast("مشکلی پیش آمده", { theme: settings.theme, type: "error" }))
-  }, [])
+	useEffect(() => {
+		getAllContacts()
+			.then((res) => res.json())
+			.then((json) => dispatch({ type: "SET_CONTACTS", payload: json }))
+			.catch(() => toast("مشکلی پیش آمده", { theme: settings.theme, type: "error" }));
+	}, []);
 
 	return (
 		<ContactsContext.Provider value={{ ...state, dispatch }}>{children}</ContactsContext.Provider>
 	);
 }
 
-export default ContactsProvider
+export default ContactsProvider;

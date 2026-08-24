@@ -1,0 +1,25 @@
+.avatar {
+  display: grid;
+  place-items: center;
+	aspect-ratio: 1/1;
+	border-radius: 50%;
+	background-color: var(--color-primary-100);
+	color: var(--color-primary-400);
+	font-weight: 700;
+}
+
+.avatar.sm {
+	width: 32px;
+	font-size: 12px;
+}
+
+.avatar.md {
+	width: 38px;
+	font-size: 14px;
+}
+
+.avatar.lg {
+	width: 78px;
+	border-radius: 22px;
+	font-size: 26px;
+}
