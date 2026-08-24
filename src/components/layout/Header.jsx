@@ -6,11 +6,13 @@ import SettingsModal from "../modals/setting-modal/SettingsModal";
 import { useState } from "react";
 import ContactFormModal from "../modals/ContactFormModal";
 import { useFilters } from "../../context/FiltersContext";
+import { useSetting } from "../../context/SettingContext";
 
 function Header() {
 	const [isSettingModalOpen, setIsSettingModalOpen] = useState(false);
 	const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 	const { filters, setFilters } = useFilters();
+	const { setting, setSetting } = useSetting();
 
 	const handleChange = (event) => {
 		setFilters((prevValues) => ({ ...prevValues, search: event.target.value }));
@@ -18,6 +20,13 @@ function Header() {
 
 	const toggleFavorite = () => {
 		setFilters((prevValues) => ({ ...prevValues, showFavorites: !prevValues.showFavorites }));
+	};
+
+	const toggleTheme = () => {
+		setSetting((prevValues) => ({
+			...prevValues,
+			theme: prevValues.theme === "light" ? "dark" : "light",
+		}));
 	};
 
 	return (
@@ -44,8 +53,8 @@ function Header() {
 					Favorites
 				</button>
 
-				<button className={styles.icon_btn}>
-					<i className={clsx("fa-regular fa-sun")}></i>
+				<button className={styles.icon_btn} onClick={toggleTheme}>
+					<i className={clsx("fa-regular", setting.theme === "light" ? "fa-sun" : "fa-moon")}></i>
 				</button>
 
 				<button className={styles.icon_btn} onClick={() => setIsSettingModalOpen(true)}>
