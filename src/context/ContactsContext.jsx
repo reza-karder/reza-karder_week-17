@@ -1,0 +1,64 @@
+import { createContext, useContext, useEffect, useReducer } from "react";
+import { getAllContacts } from "../services/services";
+
+const INTIAL_STATE = {
+	activeContactId: "",
+	contacts: [],
+};
+
+const ContactsContext = createContext();
+
+export function useContacts() {
+  return useContext(ContactsContext)
+}
+
+function reducer(state, action) {
+	switch (action.type) {
+		case "SET_CONTACTS":
+			return {
+				...state,
+				contacts: action.payload,
+			};
+
+		case "ADD_CONTACT":
+			return {
+				...state,
+				contacts: [action.payload, ...state.contacts],
+			};
+
+		case "EDIT_CONTACT":
+			const { updatedContact, contactId } = action.payload;
+			const contacts = state.contacts.map((contact) =>
+				contact.id === contactId ? updatedContact : contact
+			);
+			return {
+				...state,
+				contacts,
+			};
+
+		case "SET_ACTIVE_CONTACT_ID":
+			return {
+				...state,
+				activeContactId: action.payload,
+			};
+
+		default:
+			return state;
+	}
+}
+
+function ContactsProvider({ children }) {
+	const [state, dispatch] = useReducer(reducer, INTIAL_STATE);
+
+  useEffect(() => {
+    getAllContacts()
+      .then(res => res.json())
+      .then(json => dispatch({ type: "SET_CONTACTS", payload: json }))
+  }, [])
+
+	return (
+		<ContactsContext.Provider value={{ ...state, dispatch }}>{children}</ContactsContext.Provider>
+	);
+}
+
+export default ContactsProvider
