@@ -4,9 +4,11 @@ import Input from "../common/Input";
 import clsx from "clsx";
 import SettingsModal from "../modals/setting-modal/SettingsModal";
 import { useState } from "react";
+import ContactFormModal from "../modals/ContactFormModal";
 
 function Header() {
 	const [isSettingModalOpen, setIsSettingModalOpen] = useState(false);
+	const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
 	return (
 		<header className={styles.header}>
@@ -34,9 +36,22 @@ function Header() {
 				<button className={styles.icon_btn} onClick={() => setIsSettingModalOpen(true)}>
 					<i className="fa-solid fa-gear"></i>
 				</button>
-				<SettingsModal isOpen={isSettingModalOpen} onClose={() => setIsSettingModalOpen(false)} />
+				{isSettingModalOpen && (
+					<SettingsModal isOpen={isSettingModalOpen} onClose={() => setIsSettingModalOpen(false)} />
+				)}
 
-				<Button icon={<i className="fa-solid fa-plus"></i>}>Add Contact</Button>
+				<Button
+					icon={<i className="fa-solid fa-plus"></i>}
+					onClick={() => setIsContactModalOpen(true)}
+				>
+					Add Contact
+				</Button>
+				{isContactModalOpen && (
+					<ContactFormModal
+						isOpen={isContactModalOpen}
+						onClose={() => setIsContactModalOpen(false)}
+					/>
+				)}
 			</div>
 		</header>
 	);
