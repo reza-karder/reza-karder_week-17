@@ -1,6 +1,10 @@
 import clsx from "clsx";
 import Avatar from "../common/Avatar";
 import styles from "./ContactCard.module.css";
+import { updateSingleContact } from "../../services/services";
+import { useContacts } from "../../context/ContactsContext";
+import { toast } from "react-toastify";
+import { useSetting } from "../../context/SettingContext";
 
 function ContactCard({
 	color,
@@ -14,8 +18,9 @@ function ContactCard({
 	selected,
 	setSelectedContacts,
 	selectMode,
-	updateContact,
 }) {
+	const { dispatch } = useContacts();
+	const { setting } = useSetting();
 	const handleSelect = () => {
 		if (selected) {
 			setSelectedContacts((prevValues) => prevValues.filter((value) => value !== id));
@@ -24,11 +29,21 @@ function ContactCard({
 		}
 	};
 
+	const showToast = (message, type) => {
+		toast(message, { theme: setting.theme, type });
+	};
+
 	const stopPropagation = (event) => event.stopPropagation();
 
 	const toggleFavorite = (event) => {
 		stopPropagation(event);
-		updateContact(id, { isFavorite: !isFavorite });
+		updateSingleContact(id, { isFavorite: !isFavorite })
+			.then((res) => res.json())
+			.then((json) => {
+				console.log(json);
+				dispatch({ type: "EDIT_CONTACT", payload: { contactId: id, updatedContact: json } });
+			})
+			.catch(() => showToast("something went wrong", "error"));
 	};
 
 	return (

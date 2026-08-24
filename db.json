@@ -1,27 +1,4 @@
 {
-  "contacts": [
-    {
-      "name": "asdasdas",
-      "email": "",
-      "phone": "09882343443",
-      "notes": "",
-      "id": "7G-g_4-iTwg"
-    },
-    {
-      "name": "sads",
-      "email": "",
-      "phone": "09351173858",
-      "notes": "",
-      "id": "xyIBBoxsVc4"
-    },
-    {
-      "name": "sdd",
-      "email": "",
-      "phone": "09312563858",
-      "notes": "",
-      "date": 1787599469059,
-      "id": "QTzEanv4f-M"
-    }
-  ],
+  "contacts": [],
   "$schema": "./node_modules/json-server/schema.json"
 }

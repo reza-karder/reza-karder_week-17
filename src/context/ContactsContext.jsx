@@ -31,7 +31,7 @@ function reducer(state, action) {
 		case "EDIT_CONTACT":
 			const { updatedContact, contactId } = action.payload;
 			const contacts = state.contacts.map((contact) =>
-				contact.id === contactId ? updatedContact : contact
+				contact.id === contactId ? ({...contact, ...updatedContact}) : contact
 			);
 			return {
 				...state,

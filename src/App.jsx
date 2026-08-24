@@ -4,6 +4,7 @@ import ContactsProvider from "./context/ContactsContext";
 import { ToastContainer } from "react-toastify";
 import ContactsPanel from "./components/contacts/ContactsPanel";
 import FiltersProvider from "./context/FiltersContext";
+import ContactProfile from "./components/contacts/ContactProfile";
 
 function App() {
 	return (
@@ -13,6 +14,7 @@ function App() {
 					<Header />
 					<main>
 						<ContactsPanel />
+            <ContactProfile />
 					</main>
 					<ToastContainer />
 				</FiltersProvider>
