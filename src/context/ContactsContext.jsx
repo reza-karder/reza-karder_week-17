@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useReducer } from "react";
 import { getAllContacts } from "../services/services";
+import { useSetting } from "./SettingContext";
+import { toast } from "react-toastify"
 
 const INTIAL_STATE = {
 	activeContactId: "",
@@ -49,11 +51,13 @@ function reducer(state, action) {
 
 function ContactsProvider({ children }) {
 	const [state, dispatch] = useReducer(reducer, INTIAL_STATE);
+  const settings = useSetting()
 
   useEffect(() => {
     getAllContacts()
       .then(res => res.json())
       .then(json => dispatch({ type: "SET_CONTACTS", payload: json }))
+      .catch(() => toast("مشکلی پیش آمده", { theme: settings.theme, type: "error" }))
   }, [])
 
 	return (
