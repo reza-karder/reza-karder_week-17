@@ -31,7 +31,7 @@ function reducer(state, action) {
 		case "EDIT_CONTACT":
 			const { updatedContact, contactId } = action.payload;
 			const contacts = state.contacts.map((contact) =>
-				contact.id === contactId ? ({...contact, ...updatedContact}) : contact
+				contact.id === contactId ? { ...contact, ...updatedContact } : contact
 			);
 			return {
 				...state,
@@ -63,7 +63,7 @@ function reducer(state, action) {
 
 function ContactsProvider({ children }) {
 	const [state, dispatch] = useReducer(reducer, INTIAL_STATE);
-	const settings = useSetting();
+	const { settings } = useSetting();
 
 	useEffect(() => {
 		getAllContacts()

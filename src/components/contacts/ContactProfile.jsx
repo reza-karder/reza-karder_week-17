@@ -118,7 +118,7 @@ function ContactProfile() {
 				isOpen={isDeleteModalOpen}
 				onClose={() => setIsDeleteModalOpen(false)}
 				onConfirm={handleDelete}
-				warningText={`Do You want to delete ${name} from your contacts?`}
+				warningText={`Do You want to delete ${activeContact.name} from your contacts?`}
 			/>
 			{isContactModalOpen && (
 				<ContactFormModal
