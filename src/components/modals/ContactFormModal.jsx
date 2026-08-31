@@ -3,13 +3,14 @@ import Button from "./../common/Button";
 import styles from "./ContactFormModal.module.css";
 import FormField from "../common/FormField.jsx";
 import CONTACT_FORM_FIELDS from "../../constants/contactForm.js";
-import useForm from "../../hooks/useForm.jsx";
 import { useEffect } from "react";
 import { createSingleContact, updateSingleContact } from "../../services/services.js";
 import { useContacts } from "../../context/ContactsContext.jsx";
 import { useSetting } from "../../context/SettingContext.jsx";
 import { toast } from "react-toastify";
-import { validator } from "../../utils/utils.js";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { contactSchema } from "../../validators/contacts.js";
 
 const DEFAULT_FORM_DATA = {
 	name: "",
@@ -25,7 +26,17 @@ function ContactFormModal({
 	intialFormData = DEFAULT_FORM_DATA,
 	contactId,
 }) {
-	const { errors, register, onSubmit, resetForm } = useForm(intialFormData, validator);
+	const {
+		register,
+		handleSubmit,
+		reset,
+		formState: { errors, isDirty },
+	} = useForm({
+		defaultValues: intialFormData,
+		mode: "onBlur",
+		reValidateMode: "onChange",
+		resolver: yupResolver(contactSchema),
+	});
 	const { setting } = useSetting();
 	const { dispatch } = useContacts();
 
@@ -34,7 +45,8 @@ function ContactFormModal({
 	};
 
 	const addContact = (contact) => {
-		createSingleContact({...contact, date: Date.now()})
+		const contactData = { ...contact, date: Date.now(), isFavorite: false };
+		createSingleContact(contactData)
 			.then((res) => res.json())
 			.then((json) => {
 				dispatch({ type: "ADD_CONTACT", payload: json });
@@ -49,13 +61,14 @@ function ContactFormModal({
 			.then((res) => res.json())
 			.then((json) => {
 				dispatch({ type: "EDIT_CONTACT", payload: { contactId, updatedContact: json } });
-        showToast("User Edited Successfuly", "success");
+				showToast("User Edited Successfuly", "success");
 				onClose();
 			})
 			.catch(() => showToast("Something went wrong", "error"));
 	};
 
-	const handleSubmit = (formData) => {
+	const onSubmit = (formData) => {
+		console.log("sd");
 		if (mode === "ADD") {
 			addContact(formData);
 		} else {
@@ -64,7 +77,7 @@ function ContactFormModal({
 	};
 
 	useEffect(() => {
-		return resetForm;
+		return reset;
 	}, []);
 
 	return (
@@ -79,7 +92,7 @@ function ContactFormModal({
 							id={field.id}
 							label={field.label}
 							optional={field.optional}
-							errorMessage={errors[field.name]}
+							errorMessage={errors[field.name]?.message}
 						>
 							<field.component
 								id={field.id}
@@ -92,7 +105,7 @@ function ContactFormModal({
 			</ModalBody>
 
 			<ModalFooter>
-				<Button onClick={() => onSubmit(handleSubmit)}>
+				<Button disabled={!isDirty} onClick={handleSubmit(onSubmit)}>
 					{mode === "ADD" ? "Add Contact" : "Edit Contact"}
 				</Button>
 				<Button onClick={onClose} variant="outlined" color="secondary">
